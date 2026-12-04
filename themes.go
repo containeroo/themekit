@@ -3,6 +3,7 @@ package themekit
 import (
 	"cmp"
 	"embed"
+	"errors"
 	"fmt"
 	"io/fs"
 	"maps"
@@ -21,6 +22,13 @@ var Files embed.FS
 
 // DefaultTheme is the embedded fallback used before a user selects a preference.
 const DefaultTheme = "Light"
+
+var (
+	// ErrMissingColor indicates that a required theme color is empty or absent.
+	ErrMissingColor = errors.New("is required")
+	// ErrInvalidColor indicates that a theme color is not a supported hex value.
+	ErrInvalidColor = errors.New("must be a hex color")
+)
 
 // ColorScheme identifies the browser-native palette mode associated with a theme.
 type ColorScheme string
@@ -246,10 +254,10 @@ func validate(theme Theme) error {
 
 	for name, value := range required {
 		if strings.TrimSpace(value) == "" {
-			return fmt.Errorf("colors.%s is required", name)
+			return fmt.Errorf("colors.%s %w", name, ErrMissingColor)
 		}
 		if !isHexColor(value) {
-			return fmt.Errorf("colors.%s must be a hex color", name)
+			return fmt.Errorf("colors.%s %w", name, ErrInvalidColor)
 		}
 	}
 

@@ -389,6 +389,8 @@ func TestLoadYAMLValidation(t *testing.T) {
 		}, "")
 
 		require.ErrorContains(t, err, "colors.accent must be a hex color")
+		require.ErrorIs(t, err, ErrInvalidColor)
+		require.NotErrorIs(t, err, ErrMissingColor)
 	})
 
 	t.Run("rejects unquoted hex colors", func(t *testing.T) {
@@ -400,6 +402,8 @@ func TestLoadYAMLValidation(t *testing.T) {
 		}, "")
 
 		require.ErrorContains(t, err, "colors.accent is required")
+		require.ErrorIs(t, err, ErrMissingColor)
+		require.NotErrorIs(t, err, ErrInvalidColor)
 	})
 
 	t.Run("rejects explicit title", func(t *testing.T) {
