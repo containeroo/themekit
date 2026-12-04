@@ -9,3 +9,9 @@ DEV_TOOLS_VERSION ?= v0.9.0
 include bin/dev-tools.mk
 include $(call dev-tools-module,tag)
 include $(call dev-tools-module,help)
+
+##@ Testing
+
+.PHONY: test
+test: ## Run the Go test suite.
+	go test ./...
