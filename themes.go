@@ -15,10 +15,20 @@ import (
 	"go.yaml.in/yaml/v4"
 )
 
-// Files contains the built-in YAML palettes.
-//
-//go:embed *.yaml
-var Files embed.FS
+//go:embed themes/*.yaml
+var embeddedFiles embed.FS
+
+// Files contains the built-in YAML palettes at its root.
+var Files = builtinFiles()
+
+// builtinFiles exposes the embedded themes directory as the filesystem root.
+func builtinFiles() fs.FS {
+	files, err := fs.Sub(embeddedFiles, "themes")
+	if err != nil {
+		panic(err)
+	}
+	return files
+}
 
 // DefaultTheme is the embedded fallback used before a user selects a preference.
 const DefaultTheme = "Light"

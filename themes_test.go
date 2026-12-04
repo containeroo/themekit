@@ -1,6 +1,7 @@
 package themekit
 
 import (
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -73,6 +74,9 @@ func TestColorSchemeValid(t *testing.T) {
 
 func TestLoadEmbeddedThemeCatalog(t *testing.T) {
 	t.Parallel()
+
+	_, err := fs.ReadFile(Files, "Light.yaml")
+	require.NoError(t, err)
 
 	available, err := Load(Files, "")
 	require.NoError(t, err)
